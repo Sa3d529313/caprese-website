@@ -214,16 +214,31 @@ html:not(.is-loaded) .header .logo { opacity: 0; }
   background: var(--paper); border-bottom: 12px solid var(--basil); box-shadow: 0 30px 60px -30px rgba(43, 26, 29, 0.4); }
 .box__label h2 { font-size: clamp(46px, 5.4vw, 88px); margin-bottom: 18px; }
 .box__label p { color: var(--ink-2); max-width: 42ch; }
-.box__photo { position: absolute; margin: 0; padding: 8px; background: #fff; box-shadow: 0 24px 48px -22px rgba(107, 29, 42, 0.45); }
+/* The photo wall: three prints pinned up, string running pin to pin. */
+.box__wall { position: absolute; inset: 0 0 0 48%; }
+.box__photo { position: absolute; z-index: 1; margin: 0; padding: 8px; background: #fff; box-shadow: 0 24px 48px -22px rgba(107, 29, 42, 0.45); }
 .box__photo img { width: 100%; height: 100%; object-fit: cover; }
-.box__photo--a { right: 23%; top: 0; width: 22%; aspect-ratio: 3 / 4.4; rotate: 4deg; }
-.box__photo--b { right: 0; top: 14%; width: 22%; aspect-ratio: 3 / 4; rotate: -5deg; }
-.box__photo--c { right: 11%; bottom: 0; width: 22%; aspect-ratio: 3 / 4; rotate: 2deg; }
+.box__photo > .pin { position: absolute; top: 12px; left: 50%; width: 2px; height: 2px; }
+.box__photo--a { right: 44%; top: 0; width: 42%; aspect-ratio: 3 / 4.4; rotate: 4deg; }
+.box__photo--b { right: 0; top: 14%; width: 42%; aspect-ratio: 3 / 4; rotate: -5deg; }
+.box__photo--c { right: 21%; bottom: 0; width: 42%; aspect-ratio: 3 / 4; rotate: 2deg; }
+.box__strings { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.box__strings path { fill: none; stroke: #7a2532; stroke-width: 1.6; stroke-linecap: round; filter: drop-shadow(0 2px 1.5px rgba(43, 26, 29, 0.3)); }
+.pin--head { position: absolute; z-index: 3; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #e26b78 0 18%, #a3283a 46%, #5e1520 100%);
+  box-shadow: 0 3px 4px rgba(43, 26, 29, 0.45), 2px 6px 6px -2px rgba(43, 26, 29, 0.25); }
+.pin--head:nth-of-type(even) { background: radial-gradient(circle at 35% 32%, #6fb184 0 18%, #2a6b44 46%, #133a22 100%); }
 @media (max-width: 860px) {
-  .box__content { min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .box__label { position: relative; grid-column: 1 / -1; top: auto; transform: none; width: auto; margin-bottom: 24px; }
-  .box__photo { position: relative; inset: auto; width: auto; padding: 5px; }
-  .box__photo--a, .box__photo--b, .box__photo--c { right: auto; top: auto; bottom: auto; width: auto; }
+  .box { padding-block: 80px 100px; }
+  .box__content { min-height: 0; }
+  .box__label { position: relative; top: auto; transform: none; width: auto; }
+  /* Two up, one down: a triangle of prints under the label */
+  .box__wall { position: relative; inset: auto; width: min(100%, 520px); margin: 44px auto 0; aspect-ratio: 33 / 46; }
+  .box__photo { padding: 6px; }
+  .box__photo > .pin { top: 10px; }
+  .box__photo--a { left: 1%; right: auto; top: 1%; bottom: auto; width: 46%; aspect-ratio: 3 / 4; rotate: -4deg; }
+  .box__photo--b { right: 1%; top: 4%; bottom: auto; width: 46%; aspect-ratio: 3 / 4; rotate: 4deg; }
+  .box__photo--c { left: 27%; right: auto; top: 48%; bottom: auto; width: 46%; aspect-ratio: 3 / 4; rotate: -2deg; }
 }
 
 /* ───────── Reels ───────── */
@@ -233,7 +248,12 @@ html:not(.is-loaded) .header .logo { opacity: 0; }
 .reels__head a { font-weight: 600; color: var(--burgundy); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .reels__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .reel:nth-child(even) { margin-top: 56px; }
-.reel__frame { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #24161a; }
+.reel__link { display: block; color: inherit; }
+.reel__frame { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #24161a; }
+.reel__frame video { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.reel__link:hover .reel__frame video { transform: scale(1.04); }
+.reel__ig { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(253, 252, 250, 0.92); color: var(--burgundy); }
+.reel__ig svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .reel__frame video { width: 100%; height: 100%; object-fit: cover; }
 .reel h3 { margin: 14px 0 4px; font: 800 26px/1 var(--cond); text-transform: uppercase; color: var(--burgundy); }
 .reel p { font-size: 15px; color: var(--ink-2); }

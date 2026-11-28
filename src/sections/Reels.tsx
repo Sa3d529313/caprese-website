@@ -2,13 +2,14 @@ import { memo, useEffect, useRef } from 'react'
 import { BRAND, asset, img } from '../lib/brand'
 
 const REELS = [
-  { v: 'reel-favourite', title: 'The favourite debate', note: 'Still undecided.' },
-  { v: 'reel-first-box', title: 'First box', note: 'Our youngest reviewer unboxes an order.' },
-  { v: 'reel-salad', title: 'Caprese Salad', note: 'Mixed, sealed and handed over.' },
-  { v: 'reel-dough', title: 'Making vs made', note: 'Flour, stretch, sauce, oven.' },
+  // post: the reel's own Instagram code (worked out from the media ID in the downloaded file name)
+  { v: 'reel-favourite', post: 'DbszdGBNPii', title: 'The favourite debate', note: 'Still undecided.' },
+  { v: 'reel-first-box', post: 'DZXVd1xt5FR', title: 'First box', note: 'Our youngest reviewer unboxes an order.' },
+  { v: 'reel-salad', post: 'DcYX-eFNPmR', title: 'Caprese Salad', note: 'Mixed, sealed and handed over.' },
+  { v: 'reel-dough', post: 'DYPAy5qtGp_', title: 'Making vs made', note: 'Flour, stretch, sauce, oven.' },
 ]
 
-/** Their real reels, playing (muted) only while on screen. Tap a reel to pause it. */
+/** Their real reels, playing (muted) only while on screen. Tapping one opens that reel on Instagram. */
 export const Reels = memo(function Reels() {
   const root = useRef<HTMLElement>(null)
 
@@ -17,18 +18,13 @@ export const Reels = memo(function Reels() {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         const v = e.target as HTMLVideoElement
-        if (e.isIntersecting && !v.dataset.paused) v.play().catch(() => {})
+        if (e.isIntersecting) v.play().catch(() => {})
         else v.pause()
       })
     }, { threshold: 0.4 })
     vids.forEach((v) => io.observe(v))
     return () => io.disconnect()
   }, [])
-
-  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const v = e.currentTarget.querySelector('video')!
-    if (v.paused) { delete v.dataset.paused; v.play().catch(() => {}) } else { v.dataset.paused = '1'; v.pause() }
-  }
 
   return (
     <section className="reels" id="reels" ref={root} aria-labelledby="reels-title">
@@ -39,11 +35,17 @@ export const Reels = memo(function Reels() {
       <ul className="reels__row">
         {REELS.map((r) => (
           <li key={r.v} className="reel">
-            <button className="reel__frame" onClick={toggle} aria-label={`Play or pause: ${r.title}`}>
-              <video src={asset(`video/${r.v}.mp4`)} poster={img(`${r.v}-poster.jpg`)} muted loop playsInline preload="none" />
-            </button>
-            <h3>{r.title}</h3>
-            <p>{r.note}</p>
+            <a className="reel__link" href={`https://www.instagram.com/reel/${r.post}/`} target="_blank" rel="noopener"
+              aria-label={`Watch ${r.title} on Instagram`}>
+              <span className="reel__frame">
+                <video src={asset(`video/${r.v}.mp4`)} poster={img(`${r.v}-poster.jpg`)} muted loop playsInline preload="none" />
+                <span className="reel__ig" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg>
+                </span>
+              </span>
+              <h3>{r.title}</h3>
+              <p>{r.note}</p>
+            </a>
           </li>
         ))}
       </ul>
