@@ -8,7 +8,8 @@ import { gsap, reducedMotion } from '../lib/scroll'
  * Behind it, one still picture: a hand holding the Caprese bag through the red curtain.
  */
 const NAMES = ['Margherita.', 'Pepperoni.', 'Fettuccine Truffle.']
-const SHOT = { src: 'hero-4.webp', alt: 'A hand holding a Caprese takeaway bag through a red curtain' }
+const SHOT = { src: 'hero-4.webp', phone: 'hero-phone.webp', alt: 'A hand holding a Caprese takeaway bag through a red curtain' }
+const PHONE = '(max-width: 600px)' // phones get the tall 9:16 version of the same shot
 
 const IMG_W = 3840, IMG_H = 1646
 const HAND_X = 0.72 // where the hand and bag sit across the image
@@ -27,15 +28,18 @@ export function Hero({ revealed }: { revealed: boolean }) {
   const stage = useRef<HTMLDivElement>(null)
   const tl = useRef<gsap.core.Timeline | null>(null)
 
-  // On narrow screens, keep the bag centred in the crop.
+  // Wide screens: keep the bag right of the text; in-between widths: keep the bag in the crop.
+  // Phones get their own tall picture (see <picture> below), positioned in CSS.
   useLayoutEffect(() => {
     const st = stage.current!
     const place = () => {
+      const im = st.querySelector<HTMLImageElement>('.stage__layer')!
+      if (window.matchMedia(PHONE).matches) { im.style.objectPosition = ''; return }
       const W = st.clientWidth, H = st.clientHeight
       const s = Math.max(W / IMG_W, H / IMG_H), Dw = IMG_W * s
       const narrow = window.matchMedia('(max-width: 860px)').matches
       const pos = narrow && Dw > W ? Math.min(1, Math.max(0, (HAND_X * Dw - W / 2) / (Dw - W))) : DESK_POS
-      st.querySelector<HTMLImageElement>('.stage__layer')!.style.objectPosition = `${pos * 100}% 50%`
+      im.style.objectPosition = `${pos * 100}% 50%`
     }
     place()
     const ro = new ResizeObserver(place)
@@ -80,7 +84,10 @@ export function Hero({ revealed }: { revealed: boolean }) {
   return (
     <section className={`hero ${revealed ? 'is-in' : ''}`} id="top" ref={root}>
       <div className="stage" ref={stage}>
-        <img className="stage__layer" src={img(SHOT.src)} alt={SHOT.alt} fetchPriority="high" />
+        <picture>
+          <source media={PHONE} srcSet={img(SHOT.phone)} />
+          <img className="stage__layer" src={img(SHOT.src)} alt={SHOT.alt} fetchPriority="high" />
+        </picture>
         <div className="stage__shade" />
       </div>
 
