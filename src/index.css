@@ -140,11 +140,14 @@ html:not(.is-loaded) .header .logo { opacity: 0; }
 .header:not(.is-scrolled):not(.is-open) .header__burger span { background: var(--paper); }
 
 @media (max-width: 860px) {
-  .hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
-  .hero__copy { order: 1; height: auto; padding: 100px var(--gutter) 28px; }
-  .argue { --argue: clamp(38px, 11.6vw, 66px); }
-  .stage { order: 2; position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 4.4; }
-  .stage__shade { background: linear-gradient(180deg, #5c0a14 0%, rgba(92, 10, 20, 0) 22%); }
+  /* Phone: exactly one screen. Words on top, the whole bag-through-the-curtain shot fills the rest. */
+  .hero { height: 100svh; min-height: 600px; max-height: 1000px; display: flex; flex-direction: column; }
+  .hero__copy { order: 1; flex: none; height: auto; padding: 88px var(--gutter) 0; }
+  .argue { --argue: clamp(34px, 10.2vw, 62px); }
+  .hero__foot { margin-top: 20px; gap: 12px 20px; }
+  .stage { order: 2; position: relative; inset: auto; flex: 1; min-height: 240px; width: 100%; }
+  .stage__layer { object-position: 50% 62%; }
+  .stage__shade { background: linear-gradient(180deg, #5c0a14 0%, rgba(92, 10, 20, 0.6) 14%, rgba(92, 10, 20, 0) 34%); }
 }
 
 
